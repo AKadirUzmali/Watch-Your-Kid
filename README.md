@@ -20,8 +20,6 @@ tasarlanabilir fakat zararlı bir yazılım olmadığı ve kullanıcı dostu old
 ### Lisans
 - **Lisans:** BSD 3 Clause
 
-# ==================================================================================================================================================
-
 # EN - Watch Your Kid
 - **Watch Ur Kid** is a cross-platform "Encrypted Computer Monitoring" application built on end-to-end encryption.
 The project is developed around the principles of security, performance, and portability. Its overall purpose is to enable parents and families in the digital age to remotely monitor their children's computer usage without disturbing them, and to set usage hours or other controls so children can use technology safely and have fun—without encouraging any malicious use.
