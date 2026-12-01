@@ -178,7 +178,7 @@ export namespace dev::logger
         std::scoped_lock tmp_lock(this->m_mtx);
 
         std::ranges::for_each(this->m_outputs, [&](auto& tmp_out) {
-            if (tmp_out != nullptr)
+            if (tmp_out)
                 tmp_out->write(arg_lvl, arg_formatted);
         });
 
@@ -315,7 +315,7 @@ export namespace dev::logger
         std::scoped_lock tmp_lock(this->m_mtx);
 
         std::ranges::for_each(this->m_outputs, [](auto& tmp_out) {
-            if (tmp_out != nullptr)
+            if (tmp_out)
                 tmp_out->print();
         });
 
@@ -328,7 +328,7 @@ export namespace dev::logger
             const std::string tmp_sum = std::format("{}: {}", to_string(tmp_count), tmp_val);
 
             std::ranges::for_each(this->m_outputs, [&](auto& tmp_out) {
-                if (tmp_out != nullptr)
+                if (tmp_out)
                     tmp_out->write(tmp_title, tmp_sum);
             });
         }

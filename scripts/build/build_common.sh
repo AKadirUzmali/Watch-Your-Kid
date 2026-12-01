@@ -26,7 +26,7 @@ os_to_folder() {
 
     case "$os_type" in
         windows)
-            echo "windows"
+            echo "wndows"
             ;;
         linux)
             echo "linux"
@@ -59,13 +59,6 @@ run_module_build_cli() {
     local os_build_dir="$build_root/$os_folder"
     local exe_ext=""
 
-    if [[ "$os_type" == "windows" ]]; then
-        exe_ext=".exe"
-    fi
-
-    local target_rel="${TARGET_BASE_NAME}${exe_ext}"
-    local target_abs="$os_build_dir/$target_rel"
-
     # os_build_dir içinde derleme yapılacağı için göreceli yolları ona göre çözümlüyoruz
     local abs_modules_dir
     abs_modules_dir="$(cd "$MODULES_DIR" && pwd)"
@@ -79,10 +72,26 @@ run_module_build_cli() {
         -I"$abs_modules_dir"
     )
 
-    # İsteğe bağlı ekstra bayraklar dışarıdan EXTRA_CXXFLAGS ile verilebilir
+    local ldflags=()
+
+    if [[ "$os_type" == "windows" ]]; then
+        exe_ext=".exe"
+        # MSYS2 MinGW64 + GCC 15 modüllerinde std::format iç sembol çakışmaları için bağlayıcı bayrağı
+        ldflags+=(-Wl,--allow-multiple-definition)
+    fi
+
+    local target_rel="${TARGET_BASE_NAME}${exe_ext}"
+    local target_abs="$os_build_dir/$target_rel"
+
+    # İsteğe bağlı ekstra bayraklar dışarıdan EXTRA_CXXFLAGS / EXTRA_LDFLAGS ile verilebilir
     if [[ -n "${EXTRA_CXXFLAGS:-}" ]]; then
         # shellcheck disable=SC2206
         cxxflags+=($EXTRA_CXXFLAGS)
+    fi
+
+    if [[ -n "${EXTRA_LDFLAGS:-}" ]]; then
+        # shellcheck disable=SC2206
+        ldflags+=($EXTRA_LDFLAGS)
     fi
 
     clean_os_build() {
@@ -118,7 +127,7 @@ run_module_build_cli() {
                 objs+=("$obj_name")
             done
 
-            "$cxx" "${cxxflags[@]}" "$abs_main_src" "${objs[@]}" -o "$target_rel"
+            "$cxx" "${cxxflags[@]}" "$abs_main_src" "${objs[@]}" "${ldflags[@]}" -o "$target_rel"
         )
     }
 
