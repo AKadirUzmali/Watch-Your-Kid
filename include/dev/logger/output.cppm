@@ -52,8 +52,11 @@ export namespace dev::logger::output
     /**
      * @brief Format Title
      * 
-     * @param arg_title 
-     * @return std::string 
+     * Verilen başlığı formatlayarak köşeli parantez içine alır ve döndürür.
+     * Bu işlev, log çıktılarında başlıkların daha belirgin ve okunabilir olmasını sağlar.
+     *
+     * @param string_view Title
+     * @return string
      */
     [[nodiscard]] inline std::string Output::format_title(std::string_view arg_title)
     {
@@ -63,7 +66,7 @@ export namespace dev::logger::output
     /**
      * @brief Get Name
      *
-     * Çıktı yapısına verilen isimi döndürür
+     * Çıktı yapısına verilen özel isimi döndürür
      *
      * @return string_view 
      */
