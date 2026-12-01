@@ -1,0 +1,143 @@
+// Abdulkadir U. - 2026/11/29
+module;
+
+// Include
+#include <cstddef>
+#include <format>
+#include <iostream>
+#include <mutex>
+#include <string>
+#include <string_view>
+
+// Module
+export module dev.logger.output.consoleout;
+
+// Import
+import dev.logger.levels;
+import dev.logger.output;
+
+import core.crash;
+import core.time;
+import core.sys.hardware.os;
+
+export namespace dev::logger::output::consoleout
+{
+    // Using
+    using dev::logger::levels::level_t;
+    using dev::logger::levels::names;
+    using core::crash::CrashHandler;
+    using dev::logger::output::Output;
+
+    // Class
+    class ConsoleOut final : public virtual Output, protected virtual CrashHandler
+    {
+        private:
+            inline static std::mutex s_mtx {};
+
+        public:
+            explicit ConsoleOut(std::string_view arg_outname)
+                : Output(arg_outname)
+            {}
+
+            ~ConsoleOut() override = default;
+
+            ConsoleOut(const ConsoleOut&) = delete;
+            ConsoleOut& operator=(const ConsoleOut&) = delete;
+            ConsoleOut(ConsoleOut&&) noexcept = default;
+            ConsoleOut& operator=(ConsoleOut&&) noexcept = default;
+
+            void write(level_t arg_lvl, std::string_view arg_msg) override;
+            void write(std::string_view arg_title, std::string_view arg_msg) override;
+            void write(std::string_view arg_msg) override;
+
+            void print() override;
+
+        protected:
+            void crashed() noexcept override;
+    };
+
+    /**
+     * @brief Write
+     * 
+     * Konsol çıktısı için verilen log seviyesine göre başlık ve mesajı birleştirip standart çıktıya iletir.
+     *
+     * @param level_t Level
+     * @param string_view Message
+     */
+    void ConsoleOut::write(level_t arg_lvl, std::string_view arg_msg)
+    {
+        const std::string tmp_line = std::format("{} {}", Output::format_title(to_string(arg_lvl)), arg_msg);
+
+        std::scoped_lock tmp_lock(s_mtx);
+        std::cout << tmp_line << '\n';
+    }
+
+    /**
+     * @brief Write
+     *
+     * Konsol çıktısı için verilen başlık ve mesajı birleştirip standart çıktıya iletir.
+     * 
+     * @param string_view Title 
+     * @param string_view Message
+     */
+    void ConsoleOut::write(std::string_view arg_title, std::string_view arg_msg)
+    {
+        const std::string tmp_line = std::format("{} {}", arg_title, arg_msg);
+
+        std::scoped_lock tmp_lock(s_mtx);
+        std::cout << tmp_line << '\n';
+    }
+
+    /**
+     * @brief Write
+     * 
+     * Konsol çıktısı için verilen mesajı standart çıktıya iletir.
+     *
+     * @param string_view Message
+     */
+    void ConsoleOut::write(std::string_view arg_msg)
+    {
+        std::scoped_lock tmp_lock(s_mtx);
+        std::cout << arg_msg << '\n';
+    }
+
+    /**
+     * @brief Print
+     * 
+     * Konsol çıktısı için bilgileri birleştirip standart çıktıya iletir.
+     */
+    void ConsoleOut::print()
+    {
+        constexpr std::size_t tmp_label_width = 20;
+        const std::string tmp_sep(112, '=');
+
+        const std::string tmp_header = std::format(
+            "{}\n"
+            "{:<{}}: {}\n"
+            "{:<{}}: {}\n"
+            "{:<{}}: {}\n"
+            "{:<{}}: {}\n"
+            "{}\n",
+            tmp_sep,
+            "Name", tmp_label_width, this->get_name(),
+            "Platform", tmp_label_width, core::sys::hardware::os::get_name_platform(),
+            "Operating System", tmp_label_width, core::sys::hardware::os::get_name_os(),
+            "Timestamp", tmp_label_width, core::time::get_timestamp(),
+            tmp_sep
+        );
+
+        std::scoped_lock tmp_lock(s_mtx);
+        std::cout << tmp_header;
+    }
+
+    /**
+     * @brief Crashed
+     * 
+     * CrashHandler sınıfından devralınan `crashed` işlevi, bir çökme durumunda çağrılır ve çökme kodunu standart çıktıya iletir.
+     */
+    void ConsoleOut::crashed() noexcept
+    {
+        const std::string tmp_crash_msg = std::format("Crash Code: {}", CrashHandler::get_signal());
+        this->write(level_t::Err, tmp_crash_msg);
+    }
+}
