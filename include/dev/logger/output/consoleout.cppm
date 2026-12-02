@@ -9,9 +9,6 @@ module;
 #include <string>
 #include <string_view>
 
-// Module
-export module dev.logger.output.consoleout;
-
 // Import
 import dev.logger.levels;
 import dev.logger.output;
@@ -20,9 +17,18 @@ import core.crash;
 import core.time;
 import core.sys.hardware.os;
 
+// Module
+export module dev.logger.output.consoleout;
+
+// Namespace
 export namespace dev::logger::output::consoleout
 {
     // Using
+    using core::sys::hardware::os::get_name_platform;
+    using core::sys::hardware::os::get_name_os;
+    using core::sys::hardware::os::get_name_arch;
+    using core::time::get_timestamp;
+
     using dev::logger::levels::level_t;
     using dev::logger::levels::names;
     using core::crash::CrashHandler;
@@ -32,7 +38,7 @@ export namespace dev::logger::output::consoleout
     class ConsoleOut final : public virtual Output, protected virtual CrashHandler
     {
         private:
-            inline static std::mutex s_mtx {};
+            std::mutex m_mtx {};
 
         public:
             explicit ConsoleOut(std::string_view arg_outname)
@@ -68,7 +74,7 @@ export namespace dev::logger::output::consoleout
     {
         const std::string tmp_line = std::format("{} {}", Output::format_title(to_string(arg_lvl)), arg_msg);
 
-        std::scoped_lock tmp_lock(s_mtx);
+        std::scoped_lock tmp_lock(this->m_mtx);
         std::cout << tmp_line << '\n';
     }
 
@@ -84,7 +90,7 @@ export namespace dev::logger::output::consoleout
     {
         const std::string tmp_line = std::format("{} {}", arg_title, arg_msg);
 
-        std::scoped_lock tmp_lock(s_mtx);
+        std::scoped_lock tmp_lock(this->m_mtx);
         std::cout << tmp_line << '\n';
     }
 
@@ -97,7 +103,7 @@ export namespace dev::logger::output::consoleout
      */
     void ConsoleOut::write(std::string_view arg_msg)
     {
-        std::scoped_lock tmp_lock(s_mtx);
+        std::scoped_lock tmp_lock(this->m_mtx);
         std::cout << arg_msg << '\n';
     }
 
@@ -117,16 +123,18 @@ export namespace dev::logger::output::consoleout
             "{:<{}}: {}\n"
             "{:<{}}: {}\n"
             "{:<{}}: {}\n"
+            "{:<{}}: {}\n"
             "{}\n",
             tmp_sep,
             "Name", tmp_label_width, this->get_name(),
-            "Platform", tmp_label_width, core::sys::hardware::os::get_name_platform(),
-            "Operating System", tmp_label_width, core::sys::hardware::os::get_name_os(),
-            "Timestamp", tmp_label_width, core::time::get_timestamp(),
+            "Architecture", tmp_label_width, get_name_arch(),
+            "Platform", tmp_label_width, get_name_platform(),
+            "Operating System", tmp_label_width, get_name_os(),
+            "Timestamp", tmp_label_width, get_timestamp(),
             tmp_sep
         );
 
-        std::scoped_lock tmp_lock(s_mtx);
+        std::scoped_lock tmp_lock(this->m_mtx);
         std::cout << tmp_header;
     }
 
