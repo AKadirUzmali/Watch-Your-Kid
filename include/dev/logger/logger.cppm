@@ -1,4 +1,4 @@
-// Abdulkadir U. - 2026/11/29
+// Abdulkadir U. - 2026/12/03
 module;
 
 // Include
@@ -6,16 +6,14 @@ module;
 #include <array>
 #include <atomic>
 #include <cstddef>
-#include <filesystem>
 #include <format>
-#include <memory>
 #include <mutex>
+#include <optional>
 #include <source_location>
 #include <string>
 #include <string_view>
 #include <tuple>
 #include <utility>
-#include <vector>
 
 // Module
 export module dev.logger;
@@ -43,17 +41,28 @@ export namespace dev::logger
     class Logger final
     {
         private:
-            std::vector<std::unique_ptr<Output>> m_outputs;
+            std::tuple<std::optional<OutputC>...> m_outputs {};
             std::array<std::atomic<std::size_t>, size_tests> m_tests {};
 
-            mutable std::mutex m_mtx;
+            mutable std::mutex m_mtx {};
 
-            template <std::size_t Idx, std::size_t N>
-            void create_outputs(const std::array<std::string_view, N>& arg_names);
+            template <std::size_t N, std::size_t... Is>
+            void init_outputs(
+                std::index_sequence<Is...>,
+                const std::array<std::string_view, N>& arg_names
+            );
 
-            [[nodiscard]] static std::string build_message(std::string_view arg_title,std::string_view arg_msg, const std::source_location* arg_loc);
+            [[nodiscard]] static std::string build_message(
+                std::string_view arg_title,
+                std::string_view arg_msg,
+                const std::source_location* arg_loc
+            );
 
-            void emit(level_t arg_lvl, std::string_view arg_formatted, bool arg_count_level);
+            void emit(
+                level_t arg_lvl,
+                std::string_view arg_formatted,
+                bool arg_count_level
+            );
 
         public:
             template <typename... NameT> requires (sizeof...(NameT) >= 0)
@@ -62,8 +71,16 @@ export namespace dev::logger
             Logger(const Logger&) = delete;
             Logger& operator=(const Logger&) = delete;
 
-            Logger(Logger&&) noexcept = default;
-            Logger& operator=(Logger&&) noexcept = default;
+            Logger(Logger&&) noexcept = delete;
+            Logger& operator=(Logger&&) noexcept = delete;
+
+            template <class OutputT>
+            bool stop();
+
+            template <class OutputT>
+            bool resume();
+
+            [[nodiscard]] std::size_t get_count(level_t arg_lvl) const;
 
             void write(level_t arg_lvl, std::string_view arg_msg, const std::source_location& arg_loc = std::source_location::current());
             void write(level_t arg_lvl, std::string_view arg_title, std::string_view arg_msg, const std::source_location& arg_loc = std::source_location::current());
@@ -74,38 +91,58 @@ export namespace dev::logger
     };
 
     /**
-     * @brief Create Outputs
+     * @brief Init Outputs
      *
-     * Verilen çıktı tiplerinin (`OutputC...`) her biri için ilgili isimle
-     * bir çıktı nesnesi üretip `m_outputs` listesine sırayla ekler.
-     * `Idx` parametresi derleme zamanında ilerleyerek paketteki tüm çıktı tiplerini
-     * dolaşır; `arg_names` dizisi eksik kalırsa son adı yedek olarak kullanır.
-     * Bu yaklaşım, farklı çıktı türlerini çalışma zamanı yükü olmadan ve güvenli
-     * biçimde başlatmak için kullanılır.
-     * 
-     * @tparam OutputC 
+     * `m_outputs` içindeki her `std::optional<OutputC>` elemanını, taşınamayan (`std::mutex` içeren)
+     * tiplerde bile move/copy kurucusu gerektirmeden doğrudan yerinde (`emplace`) başlatır.
+     *
+     * @param std::index_sequence<Is...> Indices
+     * @param std::array<std::string_view, N> Names
      */
     template <class... OutputC> requires (sizeof...(OutputC) > 0)
-    template <std::size_t Idx, std::size_t N>
-    void Logger<OutputC...>::create_outputs(const std::array<std::string_view, N>& arg_names)
+    template <std::size_t N, std::size_t... Is>
+    void Logger<OutputC...>::init_outputs
+    (
+        std::index_sequence<Is...>,
+        const std::array<std::string_view, N>& arg_names
+    )
     {
-        using OutputType = std::tuple_element_t<Idx, std::tuple<OutputC...>>;
-        const std::string_view tmp_name = (Idx < arg_names.size()) ? arg_names[Idx] : arg_names.back();
+        const auto tmp_name_for = [&arg_names](std::size_t tmp_idx) constexpr -> std::string_view {
+            return (tmp_idx < arg_names.size()) ? arg_names[tmp_idx] : arg_names.back();
+        };
 
-        this->m_outputs.emplace_back(std::make_unique<OutputType>(tmp_name));
+        (std::get<Is>(this->m_outputs).emplace(tmp_name_for(Is)), ...);
+    }
 
-        if constexpr (Idx + 1 < sizeof...(OutputC))
-        {
-            this->create_outputs<Idx + 1>(arg_names);
-        }
+    /**
+     * @brief Logger
+     *
+     * Verilen çıktı tipleri (`OutputC...`) ve isimler ile `Logger` nesnesini başlatır.
+     *
+     * @param string_view FirstName
+     * @param NameT... RestNames
+     */
+    template <class... OutputC> requires (sizeof...(OutputC) > 0)
+    template <typename... NameT> requires (sizeof...(NameT) >= 0)
+    Logger<OutputC...>::Logger
+    (
+        std::string_view arg_firstname,
+        NameT&&... arg_rest
+    )
+    {
+        const std::array<std::string_view, 1 + sizeof...(NameT)> tmp_names{
+            arg_firstname,
+            std::forward<NameT>(arg_rest)...
+        };
+
+        this->init_outputs(std::index_sequence_for<OutputC...>{}, tmp_names);
     }
 
     /**
      * @brief Build Message
-     * 
-     * Mesaj oluşturma işlevi, verilen başlık, mesaj ve kaynak konum bilgilerini birleştirerek
-     * formatlanmış bir log mesajı üretir. Bu işlev, log çıktılarında başlıkların,
-     * zaman damgalarının ve kaynak konum bilgilerinin daha anlamlı ve izlenebilir olmasını sağlar.
+     *
+     * Başlık, zaman damgası, kaynak konum ve mesajı birleştirerek formatlı satır üretir.
+     * Kaynak konum isteğe bağlıdır ve sağlanmazsa yalnızca başlık ve zaman damgası kullanılır.
      *
      * @param string_view Title
      * @param string_view Message
@@ -122,20 +159,20 @@ export namespace dev::logger
     {
         const auto tmp_ts = core::time::get_timestamp();
         const bool tmp_has_title = !arg_title.empty();
-    
+
         std::string tmp_out;
         tmp_out.reserve(64 + arg_title.size() + arg_msg.size());
-    
+
         auto tmp_it = std::back_inserter(tmp_out);
         tmp_it = std::format_to(tmp_it, "[");
-    
+
         if (tmp_has_title)
         {
             tmp_it = std::format_to(tmp_it, "{}|", arg_title);
         }
-    
+
         tmp_it = std::format_to(tmp_it, "{}", tmp_ts);
-    
+
         if (arg_loc != nullptr)
         {
             const char* tmp_raw_path = arg_loc->file_name();
@@ -146,11 +183,11 @@ export namespace dev::logger
                 const std::string_view tmp_file = (tmp_pos == std::string_view::npos)
                     ? tmp_path
                     : tmp_path.substr(tmp_pos + 1);
-            
+
                 tmp_it = std::format_to(tmp_it, "|{}:{}", tmp_file, arg_loc->line());
             }
         }
-    
+
         std::format_to(tmp_it, "] {}", arg_msg);
         return tmp_out;
     }
@@ -158,14 +195,13 @@ export namespace dev::logger
     /**
      * @brief Emit
      *
-     * Logger sınıfının temel işlevlerinden biri olan `emit`, verilen log seviyesine ve biçimlendirilmiş mesaja göre
-     * tüm kayıt çıktısı nesnelerine (`OutputC...`) mesajı iletir.
-     * Ayrıca, `arg_count_level` parametresi true ise, ilgili log seviyesi için sayaç artırılır.
-     * Bu sayaçlar, log seviyelerinin kullanım istatistiklerini tutmak için kullanılır.
-     * 
+     * Biçimlendirilmiş mesajı durdurulmamış tüm çıkışlara iletir ve istenirse seviye sayacını artırır.
+     * Bu işlev, `m_outputs` içindeki her `std::optional<OutputC>` elemanını kontrol eder ve
+     * durdurulmamış olanlara mesajı iletir. Ayrıca, `arg_count_level` bayrağı true ise, ilgili seviye sayacını atomik olarak artırır.
+     *
      * @param level_t Level
-     * @param string_view Formatted Message
-     * @param bool Count Level
+     * @param string_view FormattedMessage
+     * @param bool CountLevel
      */
     template <class... OutputC> requires (sizeof...(OutputC) > 0)
     void Logger<OutputC...>::emit
@@ -177,10 +213,12 @@ export namespace dev::logger
     {
         std::scoped_lock tmp_lock(this->m_mtx);
 
-        std::ranges::for_each(this->m_outputs, [&](auto& tmp_out) {
-            if (tmp_out)
-                tmp_out->write(arg_lvl, arg_formatted);
-        });
+        std::apply([&](auto&... tmp_out) {
+            (([&] {
+                if (tmp_out.has_value() && !tmp_out->is_stopped())
+                    tmp_out->write(arg_lvl, arg_formatted);
+            }()), ...);
+        }, this->m_outputs);
 
         if (arg_count_level)
         {
@@ -190,38 +228,74 @@ export namespace dev::logger
     }
 
     /**
-     * @brief Logger
-     * 
-     * Sınıf başlatıcısı, verilen çıktı tipleri (`OutputC...`) için her biriyle ilişkili isimleri alır ve
-     * `m_outputs` listesine sırayla ekler. İlk isim `arg_firstname`, geri kalan isimler ise `arg_rest` parametreleri ile sağlanır.
-     * Eğer sağlanan isim sayısı çıktı tiplerinden az ise, eksik isimler için son sağlanan isim yedek olarak kullanılır.
-     * Bu sayede, farklı çıktı türlerini çalışma zamanı yükü olmadan ve güvenli biçimde başlatmak mümkün olur.
-     * 
-     * @param string_view First Name
-     * @tparam NameT... Rest Names
+     * @brief Stop
+     *
+     * Tüm çıkışları durdurur.
+     *
+     * @return bool
      */
     template <class... OutputC> requires (sizeof...(OutputC) > 0)
-    template <typename... NameT> requires (sizeof...(NameT) >= 0)
-    Logger<OutputC...>::Logger
-    (
-        std::string_view arg_firstname,
-        NameT&&... arg_rest
-    )
+    template <class OutputT>
+    bool Logger<OutputC...>::stop()
     {
-        this->m_outputs.reserve(sizeof...(OutputC));
-        const std::array<std::string_view, 1 + sizeof...(NameT)> tmp_names {
-            arg_firstname,
-            std::forward<NameT>(arg_rest)...
-        };
-        this->create_outputs<0>(tmp_names);
+        std::scoped_lock tmp_lock(this->m_mtx);
+        bool tmp_result = false;
+
+        std::apply([&](auto&... tmp_out) {
+            (([&] {
+                using OptT = std::decay_t<decltype(tmp_out)>;
+                if constexpr (std::is_same_v<OptT, std::optional<OutputT>>)
+                {
+                    if (tmp_out.has_value() && tmp_out->stop() )
+                        tmp_result = true;
+                }
+            }()), ...);
+        }, this->m_outputs);
+
+        return tmp_result;
+    }
+
+    /**
+     * @brief Resume
+     *
+     * Tüm çıkışları yeniden başlatır ve dosyaları açar.
+     * Eğer çıkışlar zaten açıksa true döndürür.
+     *
+     * @return bool
+     */
+    template <class... OutputC> requires (sizeof...(OutputC) > 0)
+    template <class OutputT>
+    bool Logger<OutputC...>::resume()
+    {
+        std::scoped_lock tmp_lock(this->m_mtx);
+        bool tmp_result = false;
+
+        std::apply([&](auto&... tmp_out) {
+            (([&] {
+                using OptT = std::decay_t<decltype(tmp_out)>;
+                if constexpr (std::is_same_v<OptT, std::optional<OutputT>>)
+                {
+                    if (tmp_out.has_value() && tmp_out->resume() )
+                        tmp_result = true;
+                }
+            }()), ...);
+        }, this->m_outputs);
+
+        return tmp_result;
+    }
+
+    template <class... OutputC> requires (sizeof...(OutputC) > 0)
+    [[nodiscard]] std::size_t Logger<OutputC...>::get_count(level_t arg_lvl) const
+    {
+        const std::size_t tmp_idx = get_valid_index(to_index(arg_lvl));
+        return this->m_tests[tmp_idx].load(std::memory_order_relaxed);
     }
 
     /**
      * @brief Write
-     * 
-     * Mesajı belirtilen log seviyesine göre tüm kayıt çıktısı nesnelerine iletir.
-     * Ayrıca, `arg_loc` parametresi ile kaynak konum bilgisi sağlar.
-     * Bu sayede, log mesajları daha anlamlı ve izlenebilir hale gelir.
+     *
+     * Başlık, zaman damgası, kaynak konum ve mesajı birleştirerek formatlı satır üretir ve durdurulmamış tüm çıkışlara iletir.
+     * Ayrıca, `arg_count_level` bayrağı true ise, ilgili seviye sayacını atomik olarak artırır.
      *
      * @param level_t Level
      * @param string_view Message
@@ -241,10 +315,9 @@ export namespace dev::logger
 
     /**
      * @brief Write
-     * 
-     * Diğer `write` fonksiyonunun bir varyantı olarak, bu sürüm log seviyesini, başlığı,
-     * mesajı ve kodun kaynak konumunu alır.
-     * Bu sayede, log mesajları daha anlamlı ve izlenebilir hale gelir.
+     *
+     * Başlık, zaman damgası, kaynak konum ve mesajı birleştirerek formatlı satır üretir ve durdurulmamış tüm çıkışlara iletir.
+     * Ayrıca, `arg_count_level` bayrağı true ise, ilgili seviye sayacını atomik olarak artırır.
      *
      * @param level_t Level
      * @param string_view Title
@@ -266,9 +339,9 @@ export namespace dev::logger
 
     /**
      * @brief Write
-     * 
-     * Mesajı belirtilen başlık ile tüm kayıt çıktısı nesnelerine iletir.
-     * Bu sürüm, log seviyesini saymaz ve yalnızca başlık ve mesaj iletimi yapar.
+     *
+     * Başlık ve mesajı birleştirerek formatlı satır üretir ve durdurulmamış tüm çıkışlara iletir.
+     * Bu işlev, kaynak konum bilgisi sağlamaz ve seviye sayacını artırmaz.
      *
      * @param string_view Title
      * @param string_view Message
@@ -286,9 +359,9 @@ export namespace dev::logger
 
     /**
      * @brief Write
-     * 
-     * Sadece mesajı tüm kayıt çıktısı nesnelerine iletir.
-     * Bu sürüm, log seviyesini ve başlığı saymaz ve yalnızca mesaj iletimi yapar.
+     *
+     * Mesajı formatlı satır üretir ve durdurulmamış tüm çıkışlara iletir.
+     * Bu işlev, başlık ve kaynak konum bilgisi sağlamaz ve seviye sayacını artırmaz.
      *
      * @param string_view Message
      */
@@ -304,33 +377,46 @@ export namespace dev::logger
 
     /**
      * @brief Print
-     * 
-     * Çıktılara ait özet bilgileri ve log seviyelerine ait sayaçları yazdırır.
-     * Bu fonksiyon, her bir çıktı nesnesinin `print` metodunu çağırır ve ardından log seviyelerine ait sayaçları formatlayarak tüm çıktı nesnelerine iletir.
-     * Bu sayede, log seviyelerinin kullanım istatistiklerini ve çıktı yapılandırmalarını kolayca gözlemlemek mümkün olur.
+     *
+     * Durdurulmamış çıktılara özet başlıkları ve seviye istatistiklerini yazar.
      */
     template <class... OutputC> requires (sizeof...(OutputC) > 0)
     void Logger<OutputC...>::print()
     {
         std::scoped_lock tmp_lock(this->m_mtx);
 
-        std::ranges::for_each(this->m_outputs, [](auto& tmp_out) {
-            if (tmp_out)
-                tmp_out->print();
-        });
+        std::apply([&](auto&... tmp_out) {
+            (([&] {
+                if (tmp_out.has_value() && !tmp_out->is_stopped())
+                    tmp_out->print();
+            }()), ...);
+        }, this->m_outputs);
 
         const std::string tmp_title = Output::format_title("Logger");
+        std::string tmp_sum;
+        tmp_sum.reserve(64 + (size_tests * 16));
 
         for (std::size_t tmp_count = 0; tmp_count < size_tests; ++tmp_count)
         {
             const std::size_t tmp_idx = get_valid_index(tmp_count);
-            const std::size_t tmp_val = this->m_tests[tmp_idx].load(std::memory_order_relaxed);
-            const std::string tmp_sum = std::format("{}: {}", to_string(tmp_count), tmp_val);
+            if (tmp_idx >= this->m_tests.size())
+            {
+                continue;
+            }
 
-            std::ranges::for_each(this->m_outputs, [&](auto& tmp_out) {
-                if (tmp_out)
-                    tmp_out->write(tmp_title, tmp_sum);
-            });
+            const std::size_t tmp_val = get_count(static_cast<level_t>(tmp_idx));
+
+            tmp_sum.clear();
+            std::format_to(std::back_inserter(tmp_sum), "{}: {}", to_string(tmp_count), tmp_val);
+
+            std::apply([&](auto&... tmp_out) {
+                (([&] {
+                    if (tmp_out.has_value() && !tmp_out->is_stopped())
+                    {
+                        tmp_out->write(tmp_title, tmp_sum);
+                    }
+                }()), ...);
+            }, this->m_outputs);
         }
     }
 }
