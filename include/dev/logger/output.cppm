@@ -4,6 +4,7 @@ module;
 // Include
 #include <format>
 #include <string>
+#include <atomic>
 #include <string_view>
 
 // Module
@@ -23,6 +24,7 @@ export namespace dev::logger::output
     {
         private:
             std::string m_name;
+            std::atomic<bool> m_stopped {false};
 
         public:
             [[nodiscard]] static std::string format_title(std::string_view arg_title);
@@ -39,6 +41,10 @@ export namespace dev::logger::output
 
             Output(Output&&) noexcept = default;
             Output& operator=(Output&&) noexcept = default;
+
+            virtual bool stop();
+            virtual bool resume();
+            virtual bool is_stopped() const;
 
             virtual void write(level_t arg_level, std::string_view arg_msg) = 0;
             virtual void write(std::string_view arg_title, std::string_view arg_msg) = 0;
@@ -73,5 +79,46 @@ export namespace dev::logger::output
     [[nodiscard]] std::string_view Output::get_name() const noexcept
     {
         return this->m_name;
+    }
+
+    /**
+     * @brief Stop
+     * 
+     * Çıktı yapısını durdurur ve log mesajlarını iletmeyi durdurur.
+     * Bu işlev, log çıktılarının geçici olarak devre dışı bırakılmasını sağlar.
+     *
+     * @return bool 
+     */
+    bool Output::stop()
+    {
+        this->m_stopped.store(true, std::memory_order_relaxed);
+        return true;
+    }
+
+    /**
+     * @brief Resume
+     * 
+     * Çıktı yapısını yeniden başlatır ve log mesajlarını iletmeye devam eder.
+     * Bu işlev, log çıktılarının yeniden etkinleştirilmesini sağlar.
+     *
+     * @return bool 
+     */
+    bool Output::resume()
+    {
+        this->m_stopped.store(false, std::memory_order_relaxed);
+        return true;
+    }
+
+    /**
+     * @brief Is Stopped
+     * 
+     * Çıktı yapısının durdurulup durdurulmadığını kontrol eder.
+     * Bu işlev, log çıktılarının geçici olarak devre dışı bırakılıp bırakılmadığını belirlemek için kullanılır.
+     *
+     * @return bool
+     */
+    bool Output::is_stopped() const
+    {
+        return this->m_stopped.load(std::memory_order_relaxed);
     }
 }
