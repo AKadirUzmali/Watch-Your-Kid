@@ -1,7 +1,10 @@
 // Abdulkadir U. - 2026/11/29
+#include <concepts>
 #include <format>
 #include <iostream>
+#include <string>
 #include <string_view>
+#include <type_traits>
 
 import core.sys.hardware.os;
 
@@ -18,8 +21,17 @@ namespace test_logger_console
     using dev::logger::output::consoleout::ConsoleOut;
     using dev::logger::output::fileout::FileOut;
 
-    template <typename LoggerType>
-    void run_basic_flow(LoggerType& arg_logger)
+    template <typename T>
+    struct is_logger : std::false_type {};
+
+    template <typename... Out>
+    struct is_logger<Logger<Out...>> : std::true_type {};
+
+    template <typename T>
+    concept LoggerLike = is_logger<std::remove_cvref_t<T>>::value;
+
+    template <LoggerLike LoggerT>
+    void run_basic_flow(LoggerT& arg_logger)
     {
         arg_logger.write(level_t::Info, "Logger testi baslatildi.");
         arg_logger.write(level_t::Succ, "Modul", "dev.levels ve dev.output.file aktif.");
@@ -30,8 +42,8 @@ namespace test_logger_console
         arg_logger.write("Duz konsol satir mesaji.");
     }
 
-    template <typename LoggerType>
-    void run_summary(LoggerType& arg_logger)
+    template <LoggerLike LoggerT>
+    void run_summary(LoggerT& arg_logger)
     {
         arg_logger.write(level_t::Info, "Ozet tablosu yazdiriliyor...");
         arg_logger.print();
@@ -49,8 +61,26 @@ int main()
     const std::string tmp_outname = "log/file-test-" + std::string(get_name_os());
     Logger<ConsoleOut, FileOut> logger(tmp_outname);
 
-    test_logger_console::run_basic_flow<Logger<ConsoleOut, FileOut>>(logger);
-    test_logger_console::run_summary<Logger<ConsoleOut, FileOut>>(logger);
+    test_logger_console::run_basic_flow(logger);
+    test_logger_console::run_summary(logger);
+
+    logger.stop<ConsoleOut>();
+    std::string tmp_msg = "Logger<ConsoleOut> durduruldu? " + std::string(logger.is_stopped<ConsoleOut>() ? "Evet" : "Hayir");
+    logger.write(test_logger_console::level_t::Info, tmp_msg);
+
+    test_logger_console::run_basic_flow(logger);
+    test_logger_console::run_summary(logger);
+
+    logger.resume<ConsoleOut>();
+    tmp_msg = "Logger<ConsoleOut> tekrar baslatildi? " + std::string(!logger.is_stopped<ConsoleOut>() ? "Evet" : "Hayir");
+    logger.write(test_logger_console::level_t::Info, tmp_msg);
+
+    logger.stop<FileOut>();
+    tmp_msg = "Logger<FileOut> durduruldu? " + std::string(logger.is_stopped<FileOut>() ? "Evet" : "Hayir");
+    logger.write(test_logger_console::level_t::Info, tmp_msg);
+
+    test_logger_console::run_basic_flow(logger);
+    test_logger_console::run_summary(logger);
 
     return 0;
 }

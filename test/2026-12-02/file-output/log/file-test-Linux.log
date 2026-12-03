@@ -18,3 +18,459 @@ Timestamp           : 2026-12-02 18:19:10:395
 [Logger] Information: 2
 [Logger] Debug: 0
 [Logger] Text: 2
+[Info] [2026-12-03 18:45:48:777|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 18:45:48:777|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 18:45:48:777|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 18:45:48:777|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 18:45:48:777] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 18:45:48:777] Duz konsol satir mesaji.
+[Info] [2026-12-03 18:45:48:777|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 18:45:48:777
+================================================================================================================
+[Logger] Error: 1
+[Logger] Success: 1
+[Logger] Warning: 1
+[Logger] Information: 2
+[Logger] Debug: 0
+[Logger] Text: 0
+[Info] [2026-12-03 18:52:36:852|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 18:52:36:852|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 18:52:36:852|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 18:52:36:852|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 18:52:36:852] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 18:52:36:852] Duz konsol satir mesaji.
+[Info] [2026-12-03 18:52:36:852|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 18:52:36:852
+================================================================================================================
+[Logger] Error: 1
+[Logger] Success: 1
+[Logger] Warning: 1
+[Logger] Information: 2
+[Logger] Debug: 0
+[Logger] Text: 2
+[Info] [2026-12-03 19:29:15:011|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 19:29:15:011|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 19:29:15:011|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 19:29:15:011|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 19:29:15:011] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 19:29:15:011] Duz konsol satir mesaji.
+[Info] [2026-12-03 19:29:15:011|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 19:29:15:012
+================================================================================================================
+[Logger] Error: 1
+[Logger] Success: 1
+[Logger] Warning: 1
+[Logger] Information: 2
+[Logger] Debug: 0
+[Logger] Text: 2
+[Info] [2026-12-03 19:29:15:012|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 19:29:15:012|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 19:29:15:012|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 19:29:15:012|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 19:29:15:012] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 19:29:15:012] Duz konsol satir mesaji.
+[Info] [2026-12-03 19:29:15:012|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 19:29:15:012
+================================================================================================================
+[Logger] Error: 2
+[Logger] Success: 2
+[Logger] Warning: 2
+[Logger] Information: 4
+[Logger] Debug: 0
+[Logger] Text: 4
+[Info] [2026-12-03 19:32:59:867|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 19:32:59:867|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 19:32:59:867|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 19:32:59:867|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 19:32:59:867] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 19:32:59:868] Duz konsol satir mesaji.
+[Info] [2026-12-03 19:32:59:868|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 19:32:59:868
+================================================================================================================
+[Logger] Error: 1
+[Logger] Success: 1
+[Logger] Warning: 1
+[Logger] Information: 2
+[Logger] Debug: 0
+[Logger] Text: 2
+[Info] [2026-12-03 19:32:59:868|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 19:32:59:868|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 19:32:59:868|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 19:32:59:868|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 19:32:59:868] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 19:32:59:868] Duz konsol satir mesaji.
+[Info] [2026-12-03 19:32:59:868|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 19:32:59:868
+================================================================================================================
+[Logger] Error: 2
+[Logger] Success: 2
+[Logger] Warning: 2
+[Logger] Information: 4
+[Logger] Debug: 0
+[Logger] Text: 4
+[Info] [2026-12-03 19:36:34:030|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 19:36:34:030|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 19:36:34:030|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 19:36:34:030|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 19:36:34:030] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 19:36:34:030] Duz konsol satir mesaji.
+[Info] [2026-12-03 19:36:34:030|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 19:36:34:030
+================================================================================================================
+[Logger] Error: 1
+[Logger] Success: 1
+[Logger] Warning: 1
+[Logger] Information: 2
+[Logger] Debug: 0
+[Logger] Text: 2
+[Text] [2026-12-03 19:36:34:030] Logger<ConsoleOut> durduruldu? Evet
+[Info] [2026-12-03 19:36:34:030|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 19:36:34:030|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 19:36:34:030|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 19:36:34:030|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 19:36:34:030] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 19:36:34:030] Duz konsol satir mesaji.
+[Info] [2026-12-03 19:36:34:030|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 19:36:34:030
+================================================================================================================
+[Logger] Error: 2
+[Logger] Success: 2
+[Logger] Warning: 2
+[Logger] Information: 4
+[Logger] Debug: 0
+[Logger] Text: 5
+[Text] [2026-12-03 19:36:34:030] Logger<ConsoleOut> tekrar baslatildi? Evet
+[Info] [2026-12-03 19:39:26:260|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 19:39:26:261|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 19:39:26:261|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 19:39:26:261|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 19:39:26:261] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 19:39:26:261] Duz konsol satir mesaji.
+[Info] [2026-12-03 19:39:26:261|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 19:39:26:261
+================================================================================================================
+[Logger] Error: 1
+[Logger] Success: 1
+[Logger] Warning: 1
+[Logger] Information: 2
+[Logger] Debug: 0
+[Logger] Text: 2
+[Text] [2026-12-03 19:39:26:261] Logger<ConsoleOut> durduruldu? Evet
+[Info] [2026-12-03 19:39:26:261|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 19:39:26:261|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 19:39:26:261|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 19:39:26:261|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 19:39:26:261] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 19:39:26:261] Duz konsol satir mesaji.
+[Info] [2026-12-03 19:39:26:261|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 19:39:26:261
+================================================================================================================
+[Logger] Error: 2
+[Logger] Success: 2
+[Logger] Warning: 2
+[Logger] Information: 4
+[Logger] Debug: 0
+[Logger] Text: 5
+[Text] [2026-12-03 19:39:26:261] Logger<ConsoleOut> tekrar baslatildi? Evet
+[Info] [2026-12-03 19:42:13:181|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 19:42:13:181|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 19:42:13:181|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 19:42:13:181|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 19:42:13:181] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 19:42:13:181] Duz konsol satir mesaji.
+[Info] [2026-12-03 19:42:13:181|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 19:42:13:181
+================================================================================================================
+[Logger] Error: 1
+[Logger] Success: 1
+[Logger] Warning: 1
+[Logger] Information: 2
+[Logger] Debug: 0
+[Logger] Text: 2
+[Text] [2026-12-03 19:42:13:181] Logger<ConsoleOut> durduruldu? Evet
+[Info] [2026-12-03 19:42:13:181|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 19:42:13:181|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 19:42:13:181|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 19:42:13:181|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 19:42:13:181] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 19:42:13:181] Duz konsol satir mesaji.
+[Info] [2026-12-03 19:42:13:181|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 19:42:13:181
+================================================================================================================
+[Logger] Error: 2
+[Logger] Success: 2
+[Logger] Warning: 2
+[Logger] Information: 4
+[Logger] Debug: 0
+[Logger] Text: 5
+[Text] [2026-12-03 19:42:13:181] Logger<ConsoleOut> tekrar baslatildi? Evet
+[Info] [2026-12-03 20:04:37:974|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 20:04:37:974|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 20:04:37:974|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 20:04:37:974|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 20:04:37:974] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 20:04:37:974] Duz konsol satir mesaji.
+[Info] [2026-12-03 20:04:37:974|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 20:04:37:974
+================================================================================================================
+[Logger] Error: 1
+[Logger] Success: 1
+[Logger] Warning: 1
+[Logger] Information: 2
+[Logger] Debug: 0
+[Logger] Text: 2
+[Text] [2026-12-03 20:04:37:974] Logger<ConsoleOut> durduruldu? Evet
+[Info] [2026-12-03 20:04:37:974|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 20:04:37:974|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 20:04:37:974|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 20:04:37:974|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 20:04:37:974] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 20:04:37:974] Duz konsol satir mesaji.
+[Info] [2026-12-03 20:04:37:974|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 20:04:37:974
+================================================================================================================
+[Logger] Error: 2
+[Logger] Success: 2
+[Logger] Warning: 2
+[Logger] Information: 4
+[Logger] Debug: 0
+[Logger] Text: 5
+[Text] [2026-12-03 20:04:37:974] Logger<ConsoleOut> tekrar baslatildi? Evet
+[Info] [2026-12-03 20:07:21:141|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 20:07:21:141|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 20:07:21:141|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 20:07:21:141|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 20:07:21:141] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 20:07:21:141] Duz konsol satir mesaji.
+[Info] [2026-12-03 20:07:21:141|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 20:07:21:141
+================================================================================================================
+[Logger] Error: 1
+[Logger] Success: 1
+[Logger] Warning: 1
+[Logger] Information: 2
+[Logger] Debug: 0
+[Logger] Text: 2
+[Info] [2026-12-03 20:07:21:141|file-output.cpp:69] Logger<ConsoleOut> durduruldu? Evet
+[Info] [2026-12-03 20:07:21:141|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 20:07:21:141|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 20:07:21:141|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 20:07:21:141|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 20:07:21:141] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 20:07:21:141] Duz konsol satir mesaji.
+[Info] [2026-12-03 20:07:21:141|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 20:07:21:141
+================================================================================================================
+[Logger] Error: 2
+[Logger] Success: 2
+[Logger] Warning: 2
+[Logger] Information: 5
+[Logger] Debug: 0
+[Logger] Text: 4
+[Info] [2026-12-03 20:07:21:141|file-output.cpp:76] Logger<ConsoleOut> tekrar baslatildi? Evet
+[Info] [2026-12-03 20:14:56:062|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 20:14:56:062|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 20:14:56:062|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 20:14:56:062|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 20:14:56:062] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 20:14:56:062] Duz konsol satir mesaji.
+[Info] [2026-12-03 20:14:56:062|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 20:14:56:062
+================================================================================================================
+[Logger] Error: 1
+[Logger] Success: 1
+[Logger] Warning: 1
+[Logger] Information: 2
+[Logger] Debug: 0
+[Logger] Text: 2
+[Info] [2026-12-03 20:14:56:062|file-output.cpp:69] Logger<ConsoleOut> durduruldu? Evet
+[Info] [2026-12-03 20:14:56:062|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 20:14:56:062|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 20:14:56:062|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 20:14:56:062|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 20:14:56:062] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 20:14:56:062] Duz konsol satir mesaji.
+[Info] [2026-12-03 20:14:56:062|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 20:14:56:062
+================================================================================================================
+[Logger] Error: 2
+[Logger] Success: 2
+[Logger] Warning: 2
+[Logger] Information: 5
+[Logger] Debug: 0
+[Logger] Text: 4
+[Info] [2026-12-03 20:14:56:062|file-output.cpp:76] Logger<ConsoleOut> tekrar baslatildi? Evet
+[Info] [2026-12-03 20:15:30:437|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 20:15:30:437|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 20:15:30:438|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 20:15:30:438|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 20:15:30:438] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 20:15:30:438] Duz konsol satir mesaji.
+[Info] [2026-12-03 20:15:30:438|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 20:15:30:438
+================================================================================================================
+[Logger] Error: 1
+[Logger] Success: 1
+[Logger] Warning: 1
+[Logger] Information: 2
+[Logger] Debug: 0
+[Logger] Text: 2
+[Info] [2026-12-03 20:15:30:438|file-output.cpp:69] Logger<ConsoleOut> durduruldu? Evet
+[Info] [2026-12-03 20:15:30:438|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 20:15:30:438|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 20:15:30:438|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 20:15:30:438|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 20:15:30:438] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 20:15:30:438] Duz konsol satir mesaji.
+[Info] [2026-12-03 20:15:30:438|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 20:15:30:438
+================================================================================================================
+[Logger] Error: 2
+[Logger] Success: 2
+[Logger] Warning: 2
+[Logger] Information: 5
+[Logger] Debug: 0
+[Logger] Text: 4
+[Info] [2026-12-03 20:15:30:438|file-output.cpp:76] Logger<ConsoleOut> tekrar baslatildi? Hayir
+[Info] [2026-12-03 20:16:02:802|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 20:16:02:802|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 20:16:02:802|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 20:16:02:802|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 20:16:02:802] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 20:16:02:802] Duz konsol satir mesaji.
+[Info] [2026-12-03 20:16:02:802|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 20:16:02:802
+================================================================================================================
+[Logger] Error: 1
+[Logger] Success: 1
+[Logger] Warning: 1
+[Logger] Information: 2
+[Logger] Debug: 0
+[Logger] Text: 2
+[Info] [2026-12-03 20:16:02:802|file-output.cpp:69] Logger<ConsoleOut> durduruldu? Evet
+[Info] [2026-12-03 20:16:02:802|file-output.cpp:36] Logger testi baslatildi.
+[Pass] [Modul|2026-12-03 20:16:02:802|file-output.cpp:37] dev.levels ve dev.output.file aktif.
+[Warn] [Donanim|2026-12-03 20:16:02:802|file-output.cpp:38] Hedef mimari 64-bit olarak kontrol edildi.
+[Fail] [Simulasyon|2026-12-03 20:16:02:802|file-output.cpp:39] Ornek hata sayaci artiriliyor.
+[Text] [Bilgi Notu|2026-12-03 20:16:02:802] Bu satir duz metindir ve log dosyasina yazdirilacak.
+[Text] [2026-12-03 20:16:02:802] Duz konsol satir mesaji.
+[Info] [2026-12-03 20:16:02:802|file-output.cpp:48] Ozet tablosu yazdiriliyor...
+================================================================================================================
+Name                : log/file-test-Linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-03 20:16:02:802
+================================================================================================================
+[Logger] Error: 2
+[Logger] Success: 2
+[Logger] Warning: 2
+[Logger] Information: 5
+[Logger] Debug: 0
+[Logger] Text: 4
+[Info] [2026-12-03 20:16:02:802|file-output.cpp:76] Logger<ConsoleOut> tekrar baslatildi? Evet
