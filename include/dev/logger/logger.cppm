@@ -80,6 +80,9 @@ export namespace dev::logger
             template <class OutputT>
             bool resume();
 
+            template <class OutputT>
+            [[nodiscard]] bool is_stopped() const;
+
             [[nodiscard]] std::size_t get_count(level_t arg_lvl) const;
 
             void write(level_t arg_lvl, std::string_view arg_msg, const std::source_location& arg_loc = std::source_location::current());
@@ -284,6 +287,45 @@ export namespace dev::logger
         return tmp_result;
     }
 
+    /** @brief Is Stopped
+    *
+    * İlgili çıkışın durdurulup durdurulmadığını kontrol eder.
+    *
+    * @return bool
+    */
+    template <class... OutputC> requires (sizeof...(OutputC) > 0)
+    template <class OutputT>
+    [[nodiscard]] bool Logger<OutputC...>::is_stopped() const
+    {
+        std::scoped_lock tmp_lock(this->m_mtx);
+        bool tmp_stopped = false;
+        bool tmp_found = false;
+
+        std::apply([&](const auto&... tmp_out) {
+            (([&] {
+                using OptT = std::decay_t<decltype(tmp_out)>;
+                if constexpr (std::is_same_v<OptT, std::optional<OutputT>>)
+                {
+                    if (tmp_out.has_value())
+                    {
+                        tmp_found = true;
+                        tmp_stopped = tmp_out->is_stopped();
+                    }
+                }
+            }()), ...);
+        }, this->m_outputs);
+
+        return tmp_found && tmp_stopped;
+    }
+
+    /**
+     * @brief Get Count
+     *
+     * İlgili seviye sayacını döndürür.
+     * 
+     * @param level_t Level
+     * @return std::size_t
+     */
     template <class... OutputC> requires (sizeof...(OutputC) > 0)
     [[nodiscard]] std::size_t Logger<OutputC...>::get_count(level_t arg_lvl) const
     {
