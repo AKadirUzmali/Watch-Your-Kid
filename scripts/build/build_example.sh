@@ -2,9 +2,11 @@
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-COMMON_SCRIPT="$PROJECT_DIR/build_common.sh"
+PROJECT_ROOT="$(cd "$PROJECT_DIR/../../.." && pwd)"
 
-MODULES_DIR="include"
+COMMON_SCRIPT="$PROJECT_ROOT/scripts/build/build_common.sh"
+MODULES_DIR="$PROJECT_ROOT/include"
+
 MODULES=(
     "core/core.cppm"
     "tools/helptool.cppm"
@@ -16,4 +18,4 @@ BUILD_DIR="build"
 
 # shellcheck source=/dev/null
 source "$COMMON_SCRIPT"
-run_module_build_cli "${1:-run}"
+run_module_build_cli "$@"
