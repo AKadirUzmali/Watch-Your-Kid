@@ -26,7 +26,7 @@ os_to_folder() {
 
     case "$os_type" in
         windows)
-            echo "wndows"
+            echo "windows"
             ;;
         linux)
             echo "linux"
