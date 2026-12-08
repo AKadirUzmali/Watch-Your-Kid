@@ -167,14 +167,7 @@ export namespace dev::logger
         tmp_out.reserve(64 + arg_title.size() + arg_msg.size());
 
         auto tmp_it = std::back_inserter(tmp_out);
-        tmp_it = std::format_to(tmp_it, "[");
-
-        if (tmp_has_title)
-        {
-            tmp_it = std::format_to(tmp_it, "{}|", arg_title);
-        }
-
-        tmp_it = std::format_to(tmp_it, "{}", tmp_ts);
+        tmp_it = std::format_to(tmp_it, "[{}", tmp_ts);
 
         if (arg_loc != nullptr)
         {
@@ -191,7 +184,14 @@ export namespace dev::logger
             }
         }
 
-        std::format_to(tmp_it, "] {}", arg_msg);
+        std::format_to(tmp_it, "] ");
+
+        if (tmp_has_title)
+        {
+            tmp_it = std::format_to(tmp_it, "{}: ", arg_title);
+        }
+
+        std::format_to(tmp_it, "{}", arg_msg);
         return tmp_out;
     }
 
