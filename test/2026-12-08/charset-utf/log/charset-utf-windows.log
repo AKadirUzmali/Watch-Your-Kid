@@ -1,0 +1,34 @@
+[Info] [2026-12-08 20:37:21:054|charset-utf.cpp:76] UTF-Test: is_valid_scalar kontrolleri baslatildi.
+[Pass] [2026-12-08 20:37:21:055|charset-utf.cpp:59] UTF-Test: scalar_ascii
+[Pass] [2026-12-08 20:37:21:055|charset-utf.cpp:59] UTF-Test: scalar_max_10ffff
+[Pass] [2026-12-08 20:37:21:056|charset-utf.cpp:59] UTF-Test: scalar_surrogate_low
+[Pass] [2026-12-08 20:37:21:056|charset-utf.cpp:59] UTF-Test: scalar_surrogate_high
+[Pass] [2026-12-08 20:37:21:056|charset-utf.cpp:59] UTF-Test: scalar_over_max
+[Info] [2026-12-08 20:37:21:056|charset-utf.cpp:88] UTF-Test: to_utf8 ve to_utf32 kontrolleri baslatildi.
+[Pass] [2026-12-08 20:37:21:056|charset-utf.cpp:61] UTF-Test: roundtrip_utf32_utf8_utf32 (visible=Merhaba C++20 \x1f680)
+[Pass] [2026-12-08 20:37:21:056|charset-utf.cpp:61] UTF-Test: invalid_scalar_replaced_with_fffd (visible=X\xfffdY)
+[Pass] [2026-12-08 20:37:21:056|charset-utf.cpp:61] UTF-Test: broken_utf8_continues_safely (visible=OK\xfffd!\xfffdEND)
+[Info] [2026-12-08 20:37:21:056|charset-utf.cpp:130] UTF-Test: to_lower, to_upper, to_visible ve cmp kontrolleri baslatildi.
+[Pass] [2026-12-08 20:37:21:056|charset-utf.cpp:59] UTF-Test: to_lower_string
+[Pass] [2026-12-08 20:37:21:056|charset-utf.cpp:59] UTF-Test: to_upper_string
+[Pass] [2026-12-08 20:37:21:056|charset-utf.cpp:59] UTF-Test: to_lower_u32
+[Pass] [2026-12-08 20:37:21:056|charset-utf.cpp:59] UTF-Test: to_upper_u32
+[Pass] [2026-12-08 20:37:21:057|charset-utf.cpp:61] UTF-Test: to_visible_control_chars (vis=A\x7\x1bZ)
+[Pass] [2026-12-08 20:37:21:057|charset-utf.cpp:59] UTF-Test: cmp_utf8_equal
+[Pass] [2026-12-08 20:37:21:057|charset-utf.cpp:59] UTF-Test: cmp_utf8_not_equal
+[Pass] [2026-12-08 20:37:21:057|charset-utf.cpp:59] UTF-Test: cmp_utf32_equal
+[Pass] [2026-12-08 20:37:21:057|charset-utf.cpp:59] UTF-Test: cmp_utf32_not_equal
+[Info] [2026-12-08 20:37:21:057|charset-utf.cpp:186] UTF-Ozet: Basarili: 17 | Hatali: 0
+================================================================================================================
+Name                : log/charset-utf-windows
+Architecture        : x64
+Platform            : MsWin
+Operating System    : Windows
+Timestamp           : 2026-12-08 20:37:21:057
+================================================================================================================
+[Logger] Error: 0
+[Logger] Success: 17
+[Logger] Warning: 0
+[Logger] Information: 4
+[Logger] Debug: 0
+[Logger] Text: 0
