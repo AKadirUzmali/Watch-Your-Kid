@@ -46,22 +46,20 @@ export namespace dev::logger::output::consoleout
      */
     inline void enable_utf8_console() noexcept
     {
-        static std::atomic<bool> is_console_utf8 { false };
+        static std::atomic<bool> tmp_is_console_utf8 { false };
 
-        if (is_console_utf8.load(std::memory_order_acquire))
+        if (tmp_is_console_utf8.load(std::memory_order_acquire))
             return;
 
         #if defined(__OS_WINDOWS__)
-            const BOOL out_ok = ::SetConsoleOutputCP(CP_UTF8);
-            const BOOL in_ok  = ::SetConsoleCP(CP_UTF8);
+            const BOOL tmp_out_ok = ::SetConsoleOutputCP(CP_UTF8);
+            const BOOL tmp_in_ok  = ::SetConsoleCP(CP_UTF8);
 
-            if (out_ok != 0 && in_ok != 0)
-            {
-                is_console_utf8.store(true, std::memory_order_release);
-            }
+            if (tmp_out_ok != 0 && tmp_in_ok != 0)
+                tmp_is_console_utf8.store(true, std::memory_order_release);
         #else
             if (std::setlocale(LC_ALL, "") != nullptr)
-                is_console_utf8.store(true, std::memory_order_release);
+                tmp_is_console_utf8.store(true, std::memory_order_release);
         #endif
     }
 
