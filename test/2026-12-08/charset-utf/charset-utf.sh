@@ -14,6 +14,7 @@ MODULES=(
     "core/charset/utf.cppm"
     "dev/logger/levels.cppm"
     "dev/logger/output.cppm"
+    "dev/logger/color.cppm"
     "dev/logger/output/consoleout.cppm"
     "dev/logger/output/fileout.cppm"
     "dev/logger/logger.cppm"
