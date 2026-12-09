@@ -3,6 +3,8 @@ module;
 
 // Include
 #include <cstddef>
+#include <clocale>
+#include <atomic>
 #include <format>
 #include <iostream>
 #include <mutex>
@@ -34,6 +36,35 @@ export namespace dev::logger::output::consoleout
     using core::crash::CrashHandler;
     using dev::logger::output::Output;
 
+    /**
+     * @brief Enable Utf8 Console
+     *
+     * Windows ortamlarında konsol çıktı ve giriş kod sayfasını (`CP_UTF8`)
+     * UTF-8 olarak ayarlar. İşlem `std::atomic` ile korunduğu için yalnızca
+     * ilk başarılı çağrıda uygulanır ve sonraki çağrılarda doğrudan geri döner.
+     * Windows dışındaki sistemlerde herhangi bir işlem yapmaz.
+     */
+    inline void enable_utf8_console() noexcept
+    {
+        static std::atomic<bool> is_console_utf8 { false };
+
+        if (is_console_utf8.load(std::memory_order_acquire))
+            return;
+
+        #if defined(__OS_WINDOWS__)
+            const BOOL out_ok = ::SetConsoleOutputCP(CP_UTF8);
+            const BOOL in_ok  = ::SetConsoleCP(CP_UTF8);
+
+            if (out_ok != 0 && in_ok != 0)
+            {
+                is_console_utf8.store(true, std::memory_order_release);
+            }
+        #else
+            if (std::setlocale(LC_ALL, "") != nullptr)
+                is_console_utf8.store(true, std::memory_order_release);
+        #endif
+    }
+
     // Class
     class ConsoleOut final : public virtual Output, protected virtual CrashHandler
     {
@@ -43,7 +74,7 @@ export namespace dev::logger::output::consoleout
         public:
             explicit ConsoleOut(std::string_view arg_outname)
                 : Output(arg_outname)
-            {}
+            { enable_utf8_console(); }
 
             ~ConsoleOut() override = default;
 
