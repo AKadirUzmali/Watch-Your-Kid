@@ -14,6 +14,7 @@ module;
 // Import
 import dev.logger.levels;
 import dev.logger.output;
+import dev.logger.color;
 
 import core.crash;
 import core.time;
@@ -30,11 +31,14 @@ export namespace dev::logger::output::consoleout
     using core::sys::hardware::os::get_name_os;
     using core::sys::hardware::os::get_name_arch;
     using core::time::get_timestamp;
-
+    using core::crash::CrashHandler;
+    
     using dev::logger::levels::level_t;
     using dev::logger::levels::names;
-    using core::crash::CrashHandler;
     using dev::logger::output::Output;
+    using dev::logger::color::Color;
+    using dev::logger::color::set_color;
+    using dev::logger::color::reset_color;
 
     /**
      * @brief Enable Utf8 Console
@@ -104,7 +108,10 @@ export namespace dev::logger::output::consoleout
         const std::string tmp_line = std::format("{} {}", Output::format_title(to_string(arg_lvl)), arg_msg);
 
         std::scoped_lock tmp_lock(this->m_mtx);
+        set_color(arg_lvl);
+
         std::cout << tmp_line << '\n';
+        reset_color();
     }
 
     /**
@@ -120,7 +127,10 @@ export namespace dev::logger::output::consoleout
         const std::string tmp_line = std::format("{} {}", arg_title, arg_msg);
 
         std::scoped_lock tmp_lock(this->m_mtx);
+        set_color(level_t::Text);
+
         std::cout << tmp_line << '\n';
+        reset_color();
     }
 
     /**
@@ -133,7 +143,10 @@ export namespace dev::logger::output::consoleout
     void ConsoleOut::write(std::string_view arg_msg)
     {
         std::scoped_lock tmp_lock(this->m_mtx);
+        set_color(level_t::Text);
+
         std::cout << arg_msg << '\n';
+        reset_color();
     }
 
     /**
@@ -164,6 +177,8 @@ export namespace dev::logger::output::consoleout
         );
 
         std::scoped_lock tmp_lock(this->m_mtx);
+        reset_color();
+
         std::cout << tmp_header;
     }
 
