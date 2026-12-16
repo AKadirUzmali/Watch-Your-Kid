@@ -1,0 +1,94 @@
+[Info] [2026-12-16 04:52:21:600|cipher-xor.cpp:127] Cipher-XOR: Sinir ve tasima (move) testleri baslatildi.
+[Pass] [2026-12-16 04:52:21:600|cipher-xor.cpp:62] Cipher-XOR: valid_cipher_init
+[Pass] [2026-12-16 04:52:21:600|cipher-xor.cpp:62] Cipher-XOR: empty_key_rejected
+[Pass] [2026-12-16 04:52:21:600|cipher-xor.cpp:62] Cipher-XOR: over_max_key_rejected
+[Pass] [2026-12-16 04:52:21:600|cipher-xor.cpp:62] Cipher-XOR: over_max_name_rejected
+[Pass] [2026-12-16 04:52:21:600|cipher-xor.cpp:62] Cipher-XOR: move_ctor_wipes_source_key
+[Info] [2026-12-16 04:52:21:600|cipher-xor.cpp:158] Cipher-XOR: UTF-8 (Emoji dahil) sifreleme/cozme testi baslatildi.
+[Info] [2026-12-16 04:52:21:600|cipher-xor.cpp:177] UTF-8: Eski (Metin)   : Merhaba 🚀✨ Dünya! Emoji: 😎🔥🇹🇷 — şğüöçıİ
+[Info] [2026-12-16 04:52:21:600|cipher-xor.cpp:178] UTF-8: Eski (Hex)     : 4d 65 72 68 61 62 61 20 f0 9f 9a 80 e2 9c a8 20 44 c3 bc 6e 79 61 21 20 45 6d 6f 6a 69 3a 20 f0 9f 98 8e f0 9f 94 a5 f0 9f 87 b9 f0 9f 87 b7 20 e2 80 94 20 c5 9f c4 9f c3 bc c3 b6 c3 a7 c4 b1 c4 b0 
+[Info] [2026-12-16 04:52:21:600|cipher-xor.cpp:179] UTF-8: Yeni (Sifreli) : 2c 0b 13 00 15 03 13 0d 95 f2 f5 ea 8b b1 9a 10 76 f5 dd 00 18 09 55 41 37 40 0a 07 06 50 49 dd ad a8 bc c6 fe fa c4 98 eb e6 cb dd fa ea d8 4a 8b ad a6 10 f7 a9 a5 f1 a2 d4 b7 d7 b1 8a a1 dc ab da 
+[Info] [2026-12-16 04:52:21:600|cipher-xor.cpp:180] UTF-8: Cozulmus (Metin): Merhaba 🚀✨ Dünya! Emoji: 😎🔥🇹🇷 — şğüöçıİ
+[Pass] [2026-12-16 04:52:21:600|cipher-xor.cpp:64] Cipher-XOR: utf8_emoji_roundtrip (bytes=66)
+[Info] [2026-12-16 04:52:21:600|cipher-xor.cpp:194] Cipher-XOR: UTF-32 sifreleme/cozme testi baslatildi.
+[Info] [2026-12-16 04:52:21:600|cipher-xor.cpp:211] UTF-32: Eski (U32)     : U+0053 U+0065 U+006c U+0061 U+006d U+0020 U+1f680 U+1f389 U+0020 U+2014 U+0020 U+0055 U+0054 U+0046 U+002d U+0033 U+0032 U+0020 U+004b U+006f U+0064 U+0020 U+004e U+006f U+006b U+0074 U+0061 U+006c U+0061 U+0072 U+0131 
+[Info] [2026-12-16 04:52:21:600|cipher-xor.cpp:212] UTF-32: Yeni (Sifreli) : U+2d323326 U+6c7a6902 U+6e612d05 U+61746800 U+30322d1f U+33753612 U+6966dbb2 U+2d689ff3 U+68616e41 U+2d724160 U+36323012 U+2d323320 U+6c7a6933 U+6e612d2f U+6174684c U+30322d41 U+33753600 U+69672d12 U+2d696c31 U+68616e0e U+2d726110 U+36323012 U+2d32333b U+6c7a6908 U+6e612d02 U+61746815 U+30322d13 U+3375365e U+69672d53 U+2d696c08 U+68616f50 
+[Info] [2026-12-16 04:52:21:600|cipher-xor.cpp:213] UTF-32: Cozulen Eslesme: EVET
+[Pass] [2026-12-16 04:52:21:600|cipher-xor.cpp:64] Cipher-XOR: utf32_emoji_roundtrip (codepoints=31)
+[Info] [2026-12-16 04:52:21:600|cipher-xor.cpp:231] Cipher-XOR: Buyuk veri (>65535 byte) testi baslatildi.
+[Pass] [2026-12-16 04:52:21:601|cipher-xor.cpp:64] Cipher-XOR: large_payload_70k_roundtrip (size=70000)
+[Pass] [2026-12-16 04:52:21:601|cipher-xor.cpp:291] Ozet: Basarili: 8 | Hatali: 0
+================================================================================================================
+Name                : log/cipher-xor-linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-16 04:52:21:601
+================================================================================================================
+[Logger] Error: 0
+[Logger] Success: 9
+[Logger] Warning: 0
+[Logger] Information: 11
+[Logger] Debug: 0
+[Logger] Text: 0
+[Pass] [2026-12-16 04:52:21:601|cipher-xor.cpp:266] Output-Status: Dosya=log/cipher-xor-linux.log | Var=true | Boyut=3280B
+================================================================================================================
+Name                : log/cipher-xor-linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-16 04:52:21:601
+================================================================================================================
+[Logger] Error: 0
+[Logger] Success: 10
+[Logger] Warning: 0
+[Logger] Information: 11
+[Logger] Debug: 0
+[Logger] Text: 0
+[Info] [2026-12-16 05:16:59:563|cipher-xor.cpp:127] Cipher-XOR: Sinir ve tasima (move) testleri baslatildi.
+[Pass] [2026-12-16 05:16:59:563|cipher-xor.cpp:62] Cipher-XOR: valid_cipher_init
+[Pass] [2026-12-16 05:16:59:563|cipher-xor.cpp:62] Cipher-XOR: empty_key_rejected
+[Pass] [2026-12-16 05:16:59:563|cipher-xor.cpp:62] Cipher-XOR: over_max_key_rejected
+[Pass] [2026-12-16 05:16:59:563|cipher-xor.cpp:62] Cipher-XOR: over_max_name_rejected
+[Pass] [2026-12-16 05:16:59:563|cipher-xor.cpp:62] Cipher-XOR: move_ctor_wipes_source_key
+[Info] [2026-12-16 05:16:59:563|cipher-xor.cpp:158] Cipher-XOR: UTF-8 (Emoji dahil) sifreleme/cozme testi baslatildi.
+[Info] [2026-12-16 05:16:59:563|cipher-xor.cpp:177] UTF-8: Eski (Metin)   : Merhaba 🚀✨ Dünya! Emoji: 😎🔥🇹🇷 — şğüöçıİ
+[Info] [2026-12-16 05:16:59:564|cipher-xor.cpp:178] UTF-8: Eski (Hex)     : 4d 65 72 68 61 62 61 20 f0 9f 9a 80 e2 9c a8 20 44 c3 bc 6e 79 61 21 20 45 6d 6f 6a 69 3a 20 f0 9f 98 8e f0 9f 94 a5 f0 9f 87 b9 f0 9f 87 b7 20 e2 80 94 20 c5 9f c4 9f c3 bc c3 b6 c3 a7 c4 b1 c4 b0 
+[Info] [2026-12-16 05:16:59:564|cipher-xor.cpp:179] UTF-8: Yeni (Sifreli) : 2c 0b 13 00 15 03 13 0d 95 f2 f5 ea 8b b1 9a 10 76 f5 dd 00 18 09 55 41 37 40 0a 07 06 50 49 dd ad a8 bc c6 fe fa c4 98 eb e6 cb dd fa ea d8 4a 8b ad a6 10 f7 a9 a5 f1 a2 d4 b7 d7 b1 8a a1 dc ab da 
+[Info] [2026-12-16 05:16:59:564|cipher-xor.cpp:180] UTF-8: Cozulmus (Metin): Merhaba 🚀✨ Dünya! Emoji: 😎🔥🇹🇷 — şğüöçıİ
+[Pass] [2026-12-16 05:16:59:564|cipher-xor.cpp:64] Cipher-XOR: utf8_emoji_roundtrip (bytes=66)
+[Info] [2026-12-16 05:16:59:564|cipher-xor.cpp:194] Cipher-XOR: UTF-32 sifreleme/cozme testi baslatildi.
+[Info] [2026-12-16 05:16:59:564|cipher-xor.cpp:211] UTF-32: Eski (U32)     : U+0053 U+0065 U+006c U+0061 U+006d U+0020 U+1f680 U+1f389 U+0020 U+2014 U+0020 U+0055 U+0054 U+0046 U+002d U+0033 U+0032 U+0020 U+004b U+006f U+0064 U+0020 U+004e U+006f U+006b U+0074 U+0061 U+006c U+0061 U+0072 U+0131 
+[Info] [2026-12-16 05:16:59:564|cipher-xor.cpp:212] UTF-32: Yeni (Sifreli) : U+2d323326 U+6c7a6902 U+6e612d05 U+61746800 U+30322d1f U+33753612 U+6966dbb2 U+2d689ff3 U+68616e41 U+2d724160 U+36323012 U+2d323320 U+6c7a6933 U+6e612d2f U+6174684c U+30322d41 U+33753600 U+69672d12 U+2d696c31 U+68616e0e U+2d726110 U+36323012 U+2d32333b U+6c7a6908 U+6e612d02 U+61746815 U+30322d13 U+3375365e U+69672d53 U+2d696c08 U+68616f50 
+[Info] [2026-12-16 05:16:59:564|cipher-xor.cpp:213] UTF-32: Cozulen Eslesme: EVET
+[Pass] [2026-12-16 05:16:59:564|cipher-xor.cpp:64] Cipher-XOR: utf32_emoji_roundtrip (codepoints=31)
+[Info] [2026-12-16 05:16:59:564|cipher-xor.cpp:231] Cipher-XOR: Buyuk veri (>65535 byte) testi baslatildi.
+[Pass] [2026-12-16 05:16:59:564|cipher-xor.cpp:64] Cipher-XOR: large_payload_70k_roundtrip (size=70000)
+[Pass] [2026-12-16 05:16:59:564|cipher-xor.cpp:291] Ozet: Basarili: 8 | Hatali: 0
+================================================================================================================
+Name                : log/cipher-xor-linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-16 05:16:59:564
+================================================================================================================
+[Logger] Error: 0
+[Logger] Success: 9
+[Logger] Warning: 0
+[Logger] Information: 11
+[Logger] Debug: 0
+[Logger] Text: 0
+[Pass] [2026-12-16 05:16:59:564|cipher-xor.cpp:266] Output-Status: Dosya=log/cipher-xor-linux.log | Var=true | Boyut=7321B
+================================================================================================================
+Name                : log/cipher-xor-linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-16 05:16:59:564
+================================================================================================================
+[Logger] Error: 0
+[Logger] Success: 10
+[Logger] Warning: 0
+[Logger] Information: 11
+[Logger] Debug: 0
+[Logger] Text: 0
