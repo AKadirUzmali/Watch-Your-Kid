@@ -37,9 +37,12 @@ export namespace dev::logger::output::fileout
     using core::crash::CrashHandler;
     using dev::logger::output::Output;
 
-    // Limit
-    constexpr std::uint16_t min_len_filepath = 5;
-    constexpr std::uint16_t max_len_filepath = 1024 - min_len_filepath; // .log
+    // Namespace
+    namespace limits
+    {
+        inline constexpr std::size_t min_len_filepath = 5;
+        inline constexpr std::size_t max_len_filepath = 1024 - min_len_filepath; // .log
+    }
 
     // Class
     class FileOut final : public virtual Output, protected virtual CrashHandler
@@ -92,11 +95,11 @@ export namespace dev::logger::output::fileout
     std::filesystem::path FileOut::build_filepath(std::string_view arg_outname) const
     {
         std::string_view tmp_view = arg_outname;
-        if (tmp_view.size() > max_len_filepath)
-            tmp_view = tmp_view.substr(0, max_len_filepath);
+        if (tmp_view.size() > limits::max_len_filepath)
+            tmp_view = tmp_view.substr(0, limits::max_len_filepath);
 
         std::string tmp_name(tmp_view);
-        if (tmp_name.size() < min_len_filepath)
+        if (tmp_name.size() < limits::min_len_filepath)
             tmp_name += "default";
 
         tmp_name += ".log";
