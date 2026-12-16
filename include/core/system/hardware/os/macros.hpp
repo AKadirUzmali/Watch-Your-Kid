@@ -31,3 +31,13 @@
     #error "[ERROR] Platform: UNIX/LINUX/MSWIN"
     #error "[ERROR] Os: BSD/LINUX/WINDOWS"
 #endif
+
+// Include
+#if defined(__OS_WINDOWS__)
+    #include <Windows.h>
+#elif defined(__OS_LINUX__) || defined(__OS_BSD__)
+    #include <sys/utsname.h>
+#else
+    #error "[ERROR] Platform: UNIX/LINUX/MSWIN"
+    #error "[ERROR] Os: BSD/LINUX/WINDOWS"
+#endif
