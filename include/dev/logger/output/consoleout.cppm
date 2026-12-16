@@ -11,6 +11,8 @@ module;
 #include <string>
 #include <string_view>
 
+#include <core/system/hardware/os/macros.hpp>
+
 // Import
 import dev.logger.levels;
 import dev.logger.output;
@@ -48,14 +50,14 @@ export namespace dev::logger::output::consoleout
      * ilk başarılı çağrıda uygulanır ve sonraki çağrılarda doğrudan geri döner.
      * Windows dışındaki sistemlerde herhangi bir işlem yapmaz.
      */
-    inline void enable_utf8_console() noexcept
+    void enable_utf8_console() noexcept
     {
         static std::atomic<bool> tmp_is_console_utf8 { false };
 
         if (tmp_is_console_utf8.load(std::memory_order_acquire))
             return;
 
-        #if defined(__OS_WINDOWS__)
+        #if defined(_WIN32) || defined(_WIN64) || defined(__OS_WINDOWS__)
             const BOOL tmp_out_ok = ::SetConsoleOutputCP(CP_UTF8);
             const BOOL tmp_in_ok  = ::SetConsoleCP(CP_UTF8);
 
