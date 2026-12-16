@@ -1,0 +1,42 @@
+[Info] [2026-12-16 12:02:47:496|hash-vch.cpp:126] Hash-VCH: Sozlesme ve karsilastirma testleri baslatildi.
+[Pass] [2026-12-16 12:02:47:497|hash-vch.cpp:72] Hash-VCH: same_vch_equal (hex=98aec11ae9cabf06eaba01486a8a97f5)
+[Pass] [2026-12-16 12:02:47:497|hash-vch.cpp:72] Hash-VCH: updated_vch_differs (hex=f414396186e5b9b1ed28786d7f1bc17b)
+[Pass] [2026-12-16 12:02:47:497|hash-vch.cpp:70] Hash-VCH: different_hash_subclass_rejected
+[Pass] [2026-12-16 12:02:47:497|hash-vch.cpp:72] Hash-VCH: empty_update_and_clean_reset (hex=ab23c608ec0f26983021bdfe8c234fee)
+[Info] [2026-12-16 12:02:47:497|hash-vch.cpp:179] Hash-VCH: UTF-32 + Emoji testleri baslatildi.
+[Info] [2026-12-16 12:02:47:497|hash-vch.cpp:191] UTF-32: Kod noktasi sayisi : 35
+[Info] [2026-12-16 12:02:47:497|hash-vch.cpp:192] UTF-32: Kod noktalari (Hex)  : U+0053 U+006f U+007a U+006c U+0065 U+0073 U+006d U+0065 U+0020 U+1f680 U+1f60e U+1f525 U+0020 U+2014 U+0020 U+0054 U+0075 U+0072 U+006b U+0063 U+0065 U+003a U+0020 U+011f U+00fc U+015f U+0131 U+00f6 U+00e7 U+011e U+00dc U+015e U+0130 U+00d6 U+00c7 
+[Info] [2026-12-16 12:02:47:497|hash-vch.cpp:193] UTF-32: Ham byte (Hex)       : 53 00 00 00 6f 00 00 00 7a 00 00 00 6c 00 00 00 65 00 00 00 73 00 00 00 6d 00 00 00 65 00 00 00 20 00 00 00 80 f6 01 00 0e f6 01 00 25 f5 01 00 20 00 00 00 14 20 00 00 20 00 00 00 54 00 00 00 75 00 00 00 72 00 00 00 6b 00 00 00 63 00 00 00 65 00 00 00 3a 00 00 00 20 00 00 00 1f 01 00 00 fc 00 00 00 5f 01 00 00 31 01 00 00 f6 00 00 00 e7 00 00 00 1e 01 00 00 dc 00 00 00 5e 01 00 00 30 01 00 00 d6 00 00 00 c7 00 00 00 
+[Info] [2026-12-16 12:02:47:497|hash-vch.cpp:194] UTF-32: VCH-1 Hex            : 9c58c6834f49bc2b96978e70b2c4edce
+[Pass] [2026-12-16 12:02:47:497|hash-vch.cpp:72] Hash-VCH: utf32_emoji_deterministic_match (cp=35)
+[Info] [2026-12-16 12:02:47:497|hash-vch.cpp:218] UTF-32: Degismis U32 (Hex)   : U+0053 U+006f U+007a U+006c U+0065 U+0073 U+006d U+0065 U+0020 U+1f680 U+1f60e U+1f680 U+0020 U+2014 U+0020 U+0054 U+0075 U+0072 U+006b U+0063 U+0065 U+003a U+0020 U+011f U+00fc U+015f U+0131 U+00f6 U+00e7 U+011e U+00dc U+015e U+0130 U+00d6 U+00c7 
+[Info] [2026-12-16 12:02:47:497|hash-vch.cpp:219] UTF-32: VCH-Mut Hex          : ec6eea227066234cd9bb30e25629b1db
+[Pass] [2026-12-16 12:02:47:497|hash-vch.cpp:70] Hash-VCH: utf32_single_emoji_mutation_changes_hash
+[Pass] [2026-12-16 12:02:47:497|hash-vch.cpp:259] Ozet: Basarili: 6 | Hatali: 0
+================================================================================================================
+Name                : log/hash-vch-linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-16 12:02:47:497
+================================================================================================================
+[Logger] Error: 0
+[Logger] Success: 7
+[Logger] Warning: 0
+[Logger] Information: 8
+[Logger] Debug: 0
+[Logger] Text: 0
+[Pass] [2026-12-16 12:02:47:497|hash-vch.cpp:236] Output-Status: Dosya=log/hash-vch-linux.log | Var=true | Boyut=2803B
+================================================================================================================
+Name                : log/hash-vch-linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-16 12:02:47:497
+================================================================================================================
+[Logger] Error: 0
+[Logger] Success: 8
+[Logger] Warning: 0
+[Logger] Information: 8
+[Logger] Debug: 0
+[Logger] Text: 0
