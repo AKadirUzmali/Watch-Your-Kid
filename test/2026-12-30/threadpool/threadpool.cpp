@@ -360,7 +360,11 @@ int main()
 
     const std::string tmp_os_name { core::charset::utf::to_lower(get_name_os()) };
     const std::string tmp_outname = std::format("log/threadpool-{}", tmp_os_name);
-    Logger<ConsoleOut, FileOut> tmp_logger(tmp_outname);
+
+    // namespace fmodes = dev::logger::output::fileout::fmodes;
+    // Logger<ConsoleOut, FileOut<fmodes::OpenMode::New>> tmp_logger(tmp_outname);
+    
+    Logger<ConsoleOut, FileOut<>> tmp_logger(tmp_outname);
 
     tmp_logger.write(level_t::Info, "UTF-32", "Etiket kontrolu: 🚀😎🔥 | Turkce: ğüşıöçĞÜŞİÖÇ");
 
