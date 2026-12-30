@@ -471,8 +471,10 @@ export namespace core::threadpool
                 CPU_SET(arg_core_idx % CPU_SETSIZE, &cpuset);
                 pthread_setaffinity_np(arg_handle, sizeof(cpu_set_t), &cpuset);
         #elif defined(_WIN32)
-                const DWORD_PTR mask = (DWORD_PTR{1} << (arg_core_idx % (sizeof(DWORD_PTR) * 8)));
-                SetThreadAffinityMask(arg_handle, mask);
+                constexpr std::size_t k_mask_bits = sizeof(DWORD_PTR) * 8ULL;
+                const DWORD_PTR mask = static_cast<DWORD_PTR>(1ULL) << (arg_core_idx % k_mask_bits);
+                const HANDLE thread_handle = reinterpret_cast<HANDLE>(static_cast<std::uintptr_t>(arg_handle));
+                SetThreadAffinityMask(thread_handle, mask);
         #endif
     }
 }
