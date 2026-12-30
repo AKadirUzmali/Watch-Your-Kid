@@ -1,0 +1,38 @@
+[Info] [2026-12-30 08:42:51:236|threadpool.cpp:365] UTF-32: Etiket kontrolu: 🚀😎🔥 | Turkce: ğüşıöçĞÜŞİÖÇ
+[Info] [2026-12-30 08:42:51:236|threadpool.cpp:84] Single-Pool: Tekli thread (0->1 fallback ve 1 worker) testleri basladi.
+[Pass] [2026-12-30 08:42:51:236|threadpool.cpp:69] ThreadPool: zero_count_falls_back_to_one_worker (workers=1)
+[Info] [2026-12-30 08:42:51:242|threadpool.cpp:109] Single-Pool: is=0 tamamlandi
+[Info] [2026-12-30 08:42:51:247|threadpool.cpp:109] Single-Pool: is=1 tamamlandi
+[Info] [2026-12-30 08:42:51:252|threadpool.cpp:109] Single-Pool: is=2 tamamlandi
+[Info] [2026-12-30 08:42:51:257|threadpool.cpp:109] Single-Pool: is=3 tamamlandi
+[Info] [2026-12-30 08:42:51:262|threadpool.cpp:109] Single-Pool: is=4 tamamlandi
+[Info] [2026-12-30 08:42:51:267|threadpool.cpp:109] Single-Pool: is=5 tamamlandi
+[Pass] [2026-12-30 08:42:51:357|threadpool.cpp:69] ThreadPool: single_worker_executes_all_on_one_tid (done=6/6, unique_tids=1)
+[Info] [2026-12-30 08:42:51:357|threadpool.cpp:128] Multi-Pool: Coklu thread dagilim ve eszamanli calisma testi basladi.
+[Pass] [2026-12-30 08:42:51:419|threadpool.cpp:69] ThreadPool: multi_worker_distinct_thread_ids (arrived=4/4, unique_tids=4)
+[Info] [2026-12-30 08:42:51:419|threadpool.cpp:179] General-Job: ctid=0 koruma ve LookupStatus testleri basladi.
+[Pass] [2026-12-30 08:42:51:419|threadpool.cpp:67] ThreadPool: no_general_job_initially
+[Pass] [2026-12-30 08:42:51:419|threadpool.cpp:67] ThreadPool: general_job_protected_from_stop_and_kill
+[Pass] [2026-12-30 08:42:51:550|threadpool.cpp:67] ThreadPool: general_job_completes_and_clears
+[Info] [2026-12-30 08:42:51:550|threadpool.cpp:221] CTID-Control: dequeue, stop_by_ctid, kill_thread, stop(tid) testleri basladi.
+[Pass] [2026-12-30 08:42:51:552|threadpool.cpp:69] ThreadPool: active_tid_lookup (ctid=101)
+[Pass] [2026-12-30 08:42:51:633|threadpool.cpp:67] ThreadPool: dequeue_and_kill_pending_ctid_jobs
+[Pass] [2026-12-30 08:42:51:633|threadpool.cpp:67] ThreadPool: stop_by_tid_list_safe
+[Pass] [2026-12-30 08:42:51:633|threadpool.cpp:67] ThreadPool: missing_ctid_not_found
+[Info] [2026-12-30 08:42:51:633|threadpool.cpp:293] Stress-Crash: Eszamanli yukleme ve crashed() testi basladi.
+[Pass] [2026-12-30 08:42:51:674|threadpool.cpp:69] ThreadPool: concurrent_stress_128_tasks (done=128/128)
+[Pass] [2026-12-30 08:42:51:824|threadpool.cpp:67] ThreadPool: uncaught_exception_triggers_crashed_stop
+[Pass] [2026-12-30 08:42:51:824|threadpool.cpp:374] Ozet: Basarili: 12 | Hatali: 0
+================================================================================================================
+Name                : log/threadpool-linux
+Architecture        : x64
+Platform            : Unix-Like
+Operating System    : Linux
+Timestamp           : 2026-12-30 08:42:51:824
+================================================================================================================
+[Logger] Error: 0
+[Logger] Success: 13
+[Logger] Warning: 0
+[Logger] Information: 12
+[Logger] Debug: 0
+[Logger] Text: 0
